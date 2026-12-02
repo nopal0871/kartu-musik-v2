@@ -17,7 +17,7 @@ fn record_object(p:&ProjectRecord)->Object{let o=Object::new();set(&o,"id",&p.id
 pub fn save_project(state:&AppState,template_id:&str)->bool{
  let Some(store)=storage() else{return false};let items=Array::new();
  for p in load_projects(){items.push(&record_object(&p));}
- let now=Date::now();let id=(now as u64).to_string();let created_at=now.to_string();
+ let now=Date::now();let id=(now as u64).to_string();let created_at=Date::new_0().to_iso_string().as_string().unwrap_or_default();
  let p=ProjectRecord{id,title:state.title.clone(),artist:state.artist.clone(),template_id:template_id.to_string(),bg_top:state.theme.bg_top.clone(),bg_bottom:state.theme.bg_bottom.clone(),created_at};
  items.unshift(&record_object(&p));
  let Ok(json)=JSON::stringify(&items) else{return false};let Some(json)=json.as_string() else{return false};store.set_item(KEY,&json).is_ok()
