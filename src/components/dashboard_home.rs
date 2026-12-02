@@ -4,14 +4,15 @@ use crate::storage::{delete_project,load_projects,ProjectRecord};
 #[component]
 pub fn ProjectDashboard(state:RwSignal<AppState>,template_id:RwSignal<String>,on_new:Callback<()>,on_open:Callback<()>)->impl IntoView{
  let projects=create_rw_signal(load_projects());
+ let on_new_empty=on_new.clone();
  view!{
  <section class="home-dashboard">
   <div class="home-heading"><div><p class="eyebrow">"RUANG KREASI PRIBADI"</p><h2>"Semua kartu musikmu, satu tempat."</h2><p class="home-subtitle">"Mulai dari template, susun tampilan, lalu simpan project di perangkatmu."</p></div>
    <button class="btn primary create-project" type="button" on:click=move |_| on_new.call(())><span aria-hidden="true">"＋"</span>" Buat project"</button>
   </div>
   <div class="home-section-head"><div><h3>"Riwayat project"</h3><p>"Project yang tersimpan di browser ini."</p></div><span class="project-count">{move || format!("{} project",projects.get().len())}</span></div>
-  <Show when=move || !projects.get().is_empty() fallback=||view!{
-   <div class="empty-projects"><div class="empty-icon" aria-hidden="true">"♫"</div><h3>"Belum ada project"</h3><p>"Project yang kamu simpan akan muncul di sini. Mulai dengan template iOS."</p><button class="btn primary" type="button" on:click=move |_| on_new.call(())>"Buat kartu musik pertama"</button></div>
+  <Show when=move || !projects.get().is_empty() fallback=move ||view!{
+   <div class="empty-projects"><div class="empty-icon" aria-hidden="true">"♫"</div><h3>"Belum ada project"</h3><p>"Project yang kamu simpan akan muncul di sini. Mulai dengan template iOS."</p><button class="btn primary" type="button" on:click=move |_| on_new_empty.call(())>"Buat kartu musik pertama"</button></div>
   }>
    <div class="project-grid">
     <For each=move || projects.get() key=|p|p.id.clone() children=move |p:ProjectRecord|{
