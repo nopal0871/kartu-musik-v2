@@ -15,14 +15,14 @@ pub fn ProjectDashboard(state:RwSignal<AppState>,template_id:RwSignal<String>,on
   }>
    <div class="project-grid">
     <For each=move || projects.get() key=|p|p.id.clone() children=move |p:ProjectRecord|{
-     let open_p=p.clone();let delete_id=p.id.clone();let title=if p.title.trim().is_empty(){"Tanpa judul".to_string()}else{p.title.clone()};
+     let open_p=p.clone();let delete_id=p.id.clone();let open_callback=on_open.clone();let title=if p.title.trim().is_empty(){"Tanpa judul".to_string()}else{p.title.clone()};
      let template_label=if p.template_id=="ios"{"TEMPLATE IOS".to_string()}else{p.template_id.to_uppercase()};
      let date=p.created_at.chars().take(10).collect::<String>();
      view!{
       <article class="project-card">
        <button class="project-preview" type="button" on:click=move |_|{
         state.update(|s|{s.title=open_p.title.clone();s.artist=open_p.artist.clone();s.template_id=open_p.template_id.clone();s.theme.bg_top=open_p.bg_top.clone();s.theme.bg_bottom=open_p.bg_bottom.clone();});
-        template_id.set(open_p.template_id.clone());on_open.call(());
+        template_id.set(open_p.template_id.clone());open_callback.call(());
        }>
         <div class="mini-card-art"><span class="mini-note">"♫"</span><span class="mini-title">{p.title.clone()}</span><span class="mini-artist">{p.artist.clone()}</span><span class="mini-progress"></span></div><span class="project-template">{template_label}</span>
        </button>
