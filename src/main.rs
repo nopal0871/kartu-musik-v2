@@ -7,8 +7,5 @@ mod renderer;
 mod exporter;
 mod catalog;
 mod components;
-
-fn main() {
-    console_error_panic_hook::set_once();
-    mount_to_body(app::App);
-}
+mod storage;
+fn main(){console_error_panic_hook::set_once();mount_to_body(app::App);}
