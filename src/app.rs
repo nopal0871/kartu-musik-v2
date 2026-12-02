@@ -24,6 +24,7 @@ pub fn App() -> impl IntoView {
  let export_open=create_rw_signal(false);
  let export_opts=create_rw_signal(ExportOptions::from_resolution(720));
  let toast=create_rw_signal(String::new());
+ create_effect(move |_| { let selected=template_id.get(); state.update(|s| s.template_id=selected); });
 
  let on_new=Callback::from(move |_| {state.set(AppState::default());template_id.set("ios".to_string());view.set(View::Editor);});
  let on_open=Callback::from(move |_| view.set(View::Editor));
